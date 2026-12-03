@@ -19,4 +19,4 @@ An Retail-Sales-Data-Analytics project demonstrating data extraction, cleaning, 
 * **Total Revenue:** $365.2K | **Total Profit:** $16.5K | **Total Customers:** 170 | **Units Sold:** 611
 * **Top Performing Category:** Technology leads in overall revenue and profit margins.
 * **Customer Segment:** The Consumer segment contributes the highest share of total sales.
-*
+

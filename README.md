@@ -7,6 +7,7 @@ An Retail-Sales-Data-Analytics project demonstrating data extraction, cleaning, 
 
 ## 📸 Dashboard Preview
 ![Retail Sales Dashboard](Dashboard_preview..jpeg)
+> 💡 *Want to test it yourself? [Launch the Live Streamlit Web App](https://streamlit.app) and upload your own CSV/Excel file!*
 
 ## 🛠️ Tech Stack
 * **Data Cleaning & Transformation:** Python (Pandas, SQLAlchemy)

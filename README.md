@@ -1,3 +1,6 @@
+### 🚀 [Click Here to View Live Interactive Dashboard](https://retail-sales-data-analytics-g6za7tzrguibpr2tpn2wgs.streamlit.app/)
+*(Note: You can also upload your own CSV/Excel file inside the live app to generate instant insights!)*
+
 # 📊 Retail-Sales-Data-Analytics
 
 An Retail-Sales-Data-Analytics project demonstrating data extraction, cleaning, SQL querying, and interactive business intelligence visualization using **Python, MySQL, and Power BI**.

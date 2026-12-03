@@ -3,7 +3,7 @@
 An Retail-Sales-Data-Analytics project demonstrating data extraction, cleaning, SQL querying, and interactive business intelligence visualization using **Python, MySQL, and Power BI**.
 
 ## 📸 Dashboard Preview
-![Retail Sales Dashboard](dashboard_preview.jpeg)
+![Retail Sales Dashboard](Dashboard_preview..jpeg)
 
 ## 🛠️ Tech Stack
 * **Data Cleaning & Transformation:** Python (Pandas, SQLAlchemy)

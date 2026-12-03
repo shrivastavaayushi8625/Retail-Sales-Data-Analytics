@@ -10,35 +10,53 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for Modern Executive Cards & Styling
+# Custom CSS for Clean Colors, Smaller KPI Fonts & Sleek Sidebar
 st.markdown("""
 <style>
-    .main {
-        background-color: #0e1117;
+    /* Main Background */
+    .stApp {
+        background-color: #0b0f19;
+        color: #e2e8f0;
     }
+    /* Sidebar Background & Text */
+    section[data-testid="stSidebar"] {
+        background-color: #111827 !important;
+        border-right: 1px solid #1f2937;
+    }
+    section[data-testid="stSidebar"] * {
+        color: #f1f5f9 !important;
+    }
+    /* Sidebar Multiselect Tags (Changed from Red/Pink to Sleek Blue) */
+    span[data-baseweb="tag"] {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+    }
+    /* KPI Metric Cards & Smaller Number Font */
     div[data-testid="metric-container"] {
-        background: linear-gradient(135deg, #1e2530 0%, #161b22 100%);
-        border: 1px solid #30363d;
-        padding: 18px 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        background: linear-gradient(135deg, #161e2e 0%, #111827 100%);
+        border: 1px solid #2d3748;
+        padding: 14px 16px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     }
     div[data-testid="metric-container"] label {
-        color: #8b949e !important;
-        font-size: 14px !important;
+        color: #94a3b8 !important;
+        font-size: 13px !important;
         font-weight: 600 !important;
     }
     div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #58a6ff !important;
-        font-size: 28px !important;
+        color: #38bdf8 !important;
+        font-size: 21px !important;
         font-weight: 700 !important;
     }
+    /* Top Header Banner */
     .header-banner {
-        background: linear-gradient(90deg, #1f6feb 0%, #388bfd 50%, #238636 100%);
-        padding: 20px 25px;
-        border-radius: 12px;
-        color: white;
-        margin-bottom: 20px;
+        background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 50%, #0d9488 100%);
+        padding: 16px 22px;
+        border-radius: 10px;
+        color: #ffffff;
+        margin-bottom: 16px;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -46,13 +64,12 @@ st.markdown("""
 # Top Banner
 st.markdown("""
 <div class="header-banner">
-    <h1 style="margin:0; font-size:28px;">📈 Executive Retail Sales & Profit Intelligence</h1>
-    <p style="margin:5px 0 0 0; opacity:0.9;">Interactive Business Intelligence App • Upload your own CSV/Excel or explore live retail insights</p>
+    <h1 style="margin:0; font-size:24px;">📈 Executive Retail Sales & Profit Intelligence</h1>
+    <p style="margin:4px 0 0 0; font-size:13px; opacity:0.9;">Interactive Business Intelligence App • Upload your own CSV/Excel or explore live retail insights</p>
 </div>
 """, unsafe_allow_html=True)
 
 # Sidebar
-st.sidebar.image("https://flaticon.com", width=60)
 st.sidebar.header("📂 1. Data Source")
 uploaded_file = st.sidebar.file_uploader("Upload CSV or Excel", type=["csv", "xlsx"])
 
@@ -85,13 +102,21 @@ try:
 
     if loc_col:
         all_locs = sorted(df[loc_col].dropna().unique().tolist())
-        selected_loc = st.sidebar.multiselect(f"Filter by {loc_col.title()}", options=all_locs, default=all_locs[:5] if len(all_locs) > 10 else all_locs)
+        selected_loc = st.sidebar.multiselect(
+            f"Filter by {loc_col.title()}",
+            options=all_locs,
+            default=all_locs[:5] if len(all_locs) > 10 else all_locs
+        )
         if selected_loc:
             filtered_df = filtered_df[filtered_df[loc_col].isin(selected_loc)]
 
     if seg_col:
         all_segs = sorted(df[seg_col].dropna().unique().tolist())
-        selected_seg = st.sidebar.multiselect(f"Filter by {seg_col.title()}", options=all_segs, default=all_segs)
+        selected_seg = st.sidebar.multiselect(
+            f"Filter by {seg_col.title()}",
+            options=all_segs,
+            default=all_segs
+        )
         if selected_seg:
             filtered_df = filtered_df[filtered_df[seg_col].isin(selected_seg)]
 
@@ -102,17 +127,17 @@ try:
     total_qty = filtered_df[qty_col].sum() if qty_col else 0
     total_ord = filtered_df[order_col].nunique() if order_col else len(filtered_df)
 
-    # KPI Cards Row
+    # KPI Cards Row (In ₹ Rupees & Compact Font)
     k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("💰 Total Revenue", f"${total_rev:,.0f}")
-    k2.metric("📈 Net Profit", f"${total_prof:,.0f}")
+    k1.metric("💰 Total Revenue", f"₹{total_rev:,.0f}")
+    k2.metric("📈 Net Profit", f"₹{total_prof:,.0f}")
     k3.metric("🎯 Profit Margin", f"{profit_margin:.1f}%")
     k4.metric("📦 Units Sold", f"{total_qty:,.0f}")
     k5.metric("🧾 Total Orders", f"{total_ord:,}")
 
-    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown("<div style='margin-top: 10px;'></div>", unsafe_allow_html=True)
 
-    # Tabs for Clean Organization
+    # Tabs
     tab1, tab2, tab3 = st.tabs(["📊 Executive Overview", "📈 Trends & Segments", "📋 Data Explorer & Export"])
 
     with tab1:
@@ -122,21 +147,34 @@ try:
                 cat_df = filtered_df.groupby("category", as_index=False)[sales_col].sum()
                 fig1 = px.bar(
                     cat_df, x="category", y=sales_col, color="category",
-                    title="Revenue by Product Category", text_auto=".2s",
-                    template="plotly_dark", color_discrete_sequence=px.colors.qualitative.Vivid
+                    title="Revenue by Product Category (₹)", text_auto=".2s",
+                    template="plotly_dark", color_discrete_sequence=["#38bdf8", "#818cf8", "#2dd4bf"]
                 )
-                fig1.update_layout(showlegend=False, plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
+                fig1.update_layout(
+                    height=310,
+                    bargap=0.45,
+                    showlegend=False,
+                    margin=dict(t=40, b=20, l=20, r=20),
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    paper_bgcolor="rgba(0,0,0,0)"
+                )
                 st.plotly_chart(fig1, use_container_width=True)
 
         with c2:
             if "sub_category" in filtered_df.columns and profit_col:
-                sub_df = filtered_df.groupby("sub_category", as_index=False)[profit_col].sum().sort_values(by=profit_col, ascending=True).tail(10)
+                sub_df = filtered_df.groupby("sub_category", as_index=False)[profit_col].sum().sort_values(by=profit_col, ascending=True).tail(8)
                 fig2 = px.bar(
                     sub_df, x=profit_col, y="sub_category", orientation="h",
-                    title="Top 10 Most Profitable Sub-Categories",
-                    template="plotly_dark", color=profit_col, color_continuous_scale="Tealgrn"
+                    title="Top 8 Profitable Sub-Categories (₹)",
+                    template="plotly_dark", color=profit_col, color_continuous_scale="Teal"
                 )
-                fig2.update_layout(plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
+                fig2.update_layout(
+                    height=310,
+                    bargap=0.35,
+                    margin=dict(t=40, b=20, l=20, r=20),
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    paper_bgcolor="rgba(0,0,0,0)"
+                )
                 st.plotly_chart(fig2, use_container_width=True)
 
     with tab2:
@@ -150,10 +188,15 @@ try:
                 trend_df = temp_df.groupby("month_year", as_index=False)[sales_col].sum().sort_values("month_year")
                 fig3 = px.area(
                     trend_df, x="month_year", y=sales_col,
-                    title="Monthly Revenue Trend", template="plotly_dark",
-                    color_discrete_sequence=["#58a6ff"]
+                    title="Monthly Revenue Trend (₹)", template="plotly_dark",
+                    color_discrete_sequence=["#38bdf8"]
                 )
-                fig3.update_layout(plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
+                fig3.update_layout(
+                    height=310,
+                    margin=dict(t=40, b=20, l=20, r=20),
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    paper_bgcolor="rgba(0,0,0,0)"
+                )
                 st.plotly_chart(fig3, use_container_width=True)
 
         with t2:
@@ -162,9 +205,14 @@ try:
                 fig4 = px.pie(
                     ship_df, names="ship_mode", values=sales_col, hole=0.5,
                     title="Revenue Share by Shipping Mode", template="plotly_dark",
-                    color_discrete_sequence=px.colors.qualitative.Pastel
+                    color_discrete_sequence=["#38bdf8", "#818cf8", "#2dd4bf", "#f472b6"]
                 )
-                fig4.update_layout(plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
+                fig4.update_layout(
+                    height=310,
+                    margin=dict(t=40, b=20, l=20, r=20),
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    paper_bgcolor="rgba(0,0,0,0)"
+                )
                 st.plotly_chart(fig4, use_container_width=True)
 
     with tab3:

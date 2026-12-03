@@ -64,7 +64,7 @@ st.markdown("""
 # Top Banner
 st.markdown("""
 <div class="header-banner">
-    <h1 style="margin:0; font-size:24px;">📈 Executive Retail Sales & Profit Intelligence</h1>
+   <h1 style="margin:0; font-size:24px;">📈 End-to-End Retail Sales & Profit Data Analytics</h1>
     <p style="margin:4px 0 0 0; font-size:13px; opacity:0.9;">Interactive Business Intelligence App • Upload your own CSV/Excel or explore live retail insights</p>
 </div>
 """, unsafe_allow_html=True)
